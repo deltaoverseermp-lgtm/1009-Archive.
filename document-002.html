@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1009 // DOCUMENT 002</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background: #050505;
+    color: #d6d6d6;
+    font-family: "Courier New", monospace;
+}
+
+main {
+    max-width: 760px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+h1 {
+    font-size: 38px;
+    letter-spacing: 12px;
+    font-weight: normal;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #292929;
+    margin: 30px 0;
+}
+
+h2 {
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    color: #aaa;
+}
+
+.note {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.records {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.record {
+    border: 1px solid #252525;
+    padding: 14px;
+    background: #090909;
+    font-size: 13px;
+}
+
+.id {
+    color: #666;
+}
+
+.mark {
+    float: right;
+    color: #ddd;
+    font-size: 16px;
+}
+
+input {
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px;
+    background: #080808;
+    border: 1px solid #444;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    background: #111;
+    border: 1px solid #555;
+    color: #ddd;
+    font-family: inherit;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #202020;
+}
+
+#result {
+    margin-top: 25px;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: white;
+}
+
+footer {
+    margin-top: 60px;
+    text-align: center;
+    color: #444;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+    <h1>1009</h1>
+    <div class="subtitle">ARCHIVE SYSTEM // DOCUMENT 002</div>
+</header>
+
+<hr>
+
+<h2>RECOVERED RECORDS</h2>
+
+<p class="note">
+The order in which these records were recovered is irrelevant.
+Their original identifiers were preserved.
+The descriptions are not required.
+Every record contains one mark that matters.
+Restore the original sequence.
+</p>
+
+<div class="records">
+
+<div class="record"><span class="id">RECORD 08</span><span class="mark">t</span></div>
+<div class="record"><span class="id">RECORD 02</span><span class="mark">o</span></div>
+<div class="record"><span class="id">RECORD 14</span><span class="mark">h</span></div>
+<div class="record"><span class="id">RECORD 05</span><span class="mark">m</span></div>
+<div class="record"><span class="id">RECORD 11</span><span class="mark">0</span></div>
+<div class="record"><span class="id">RECORD 01</span><span class="mark">d</span></div>
+<div class="record"><span class="id">RECORD 16</span><span class="mark">m</span></div>
+<div class="record"><span class="id">RECORD 04</span><span class="mark">u</span></div>
+<div class="record"><span class="id">RECORD 12</span><span class="mark">3</span></div>
+<div class="record"><span class="id">RECORD 07</span><span class="mark">n</span></div>
+<div class="record"><span class="id">RECORD 17</span><span class="mark">l</span></div>
+<div class="record"><span class="id">RECORD 03</span><span class="mark">c</span></div>
+<div class="record"><span class="id">RECORD 13</span><span class="mark">.</span></div>
+<div class="record"><span class="id">RECORD 09</span><span class="mark">-</span></div>
+<div class="record"><span class="id">RECORD 06</span><span class="mark">e</span></div>
+<div class="record"><span class="id">RECORD 15</span><span class="mark">t</span></div>
+<div class="record"><span class="id">RECORD 10</span><span class="mark">0</span></div>
+
+</div>
+
+<hr>
+
+<h2>SUBMIT RECOVERED ADDRESS</h2>
+
+<p class="note">
+The archive accepts one complete address.
+No additional explanation is required.
+</p>
+
+<input
+    id="answer"
+    type="text"
+    placeholder="Enter recovered address..."
+    autocomplete="off"
+>
+
+<button onclick="checkAnswer()">SUBMIT</button>
+
+<div id="result"></div>
+
+<footer>
+1009 // INTERNAL ARCHIVE
+</footer>
+
+</main>
+
+<script>
+function checkAnswer() {
+    const answer = document
+        .getElementById("answer")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const result = document.getElementById("result");
+
+    if (answer === "document-003.html") {
+        result.innerHTML =
+            "ADDRESS RECOGNIZED.<br>" +
+            "NEXT RECORD LOCATED.<br><br>" +
+            '<a href="document-003.html">OPEN DOCUMENT 003</a>';
+    } else {
+        result.textContent = "ADDRESS NOT RECOGNIZED.";
+    }
+}
+</script>
+
+</body>
+</html>
