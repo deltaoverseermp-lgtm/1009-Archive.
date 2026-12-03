@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1009 — Document 004</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #050505;
+    color: #c5c5c5;
+    font-family: "Courier New", monospace;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(255,255,255,.018) 1px,
+        transparent 2px,
+        transparent 4px
+    );
+    z-index: 10;
+}
+
+.container {
+    width: 90%;
+    max-width: 760px;
+    margin: auto;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.header {
+    color: #555;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.logo {
+    color: #ddd;
+    font-size: 48px;
+    letter-spacing: 15px;
+    margin-top: 35px;
+    animation: flicker 5s infinite;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 10px;
+}
+
+.divider {
+    width: 70%;
+    height: 1px;
+    background: #292929;
+    margin: 35px auto;
+}
+
+/* FIGURE */
+
+.figure-area {
+    height: 340px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 20px auto;
+}
+
+.figure {
+    position: relative;
+    width: 150px;
+    height: 285px;
+    animation: float 5s ease-in-out infinite;
+}
+
+.head {
+    position: absolute;
+    width: 76px;
+    height: 91px;
+    background: #000;
+    border-radius: 45% 45% 42% 42%;
+    left: 37px;
+    top: 0;
+    z-index: 3;
+}
+
+.eye {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    top: 48px;
+    z-index: 5;
+    box-shadow: 0 0 7px white;
+    animation: eyeFlicker 4s infinite;
+}
+
+.eye.left { left: 57px; }
+.eye.right { left: 88px; }
+
+.body-shape {
+    position: absolute;
+    width: 112px;
+    height: 145px;
+    background: #000;
+    left: 19px;
+    top: 78px;
+    border-radius: 35% 35% 15% 15%;
+    z-index: 2;
+}
+
+.shoulder-lines {
+    position: absolute;
+    top: 79px;
+    left: 111px;
+    width: 35px;
+    height: 30px;
+    z-index: 4;
+}
+
+.shoulder-lines span {
+    position: absolute;
+    bottom: 0;
+    width: 3px;
+    background: #000;
+    border-radius: 5px;
+}
+
+.shoulder-lines span:nth-child(1) {
+    height: 13px;
+    left: 2px;
+}
+
+.shoulder-lines span:nth-child(2) {
+    height: 20px;
+    left: 10px;
+}
+
+.shoulder-lines span:nth-child(3) {
+    height: 16px;
+    left: 18px;
+}
+
+.leg {
+    position: absolute;
+    width: 42px;
+    height: 83px;
+    background: #000;
+    top: 207px;
+    border-radius: 8px 8px 20px 20px;
+    z-index: 1;
+}
+
+.leg.left {
+    left: 31px;
+    transform: rotate(3deg);
+}
+
+.leg.right {
+    left: 77px;
+    transform: rotate(-3deg);
+}
+
+.arm {
+    position: absolute;
+    width: 30px;
+    height: 115px;
+    background: #000;
+    top: 100px;
+    border-radius: 20px;
+    z-index: 1;
+}
+
+.arm.left {
+    left: 5px;
+    transform: rotate(-18deg);
+}
+
+.arm.right {
+    right: 5px;
+    transform: rotate(18deg);
+}
+
+.figure-shadow {
+    position: absolute;
+    width: 180px;
+    height: 15px;
+    background: #151515;
+    border-radius: 50%;
+    bottom: 14px;
+    filter: blur(8px);
+}
+
+/* OPEN BUTTON */
+
+.open-button {
+    display: block;
+    margin: 25px auto;
+    padding: 17px 55px;
+    background: transparent;
+    border: 1px solid #555;
+    color: #aaa;
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 5px;
+    cursor: pointer;
+    transition: .4s;
+    animation: buttonPulse 3s infinite;
+}
+
+.open-button:hover {
+    color: white;
+    border-color: white;
+    background: #111;
+    letter-spacing: 8px;
+}
+
+/* WARNING */
+
+.warning {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 1s ease, opacity .8s ease;
+}
+
+.warning.visible {
+    max-height: 350px;
+    opacity: 1;
+}
+
+.warning-inner {
+    padding: 25px;
+    border: 1px solid #292929;
+    background: #080808;
+    margin: 20px auto;
+}
+
+.warning h2 {
+    font-size: 17px;
+    letter-spacing: 4px;
+    color: #ddd;
+    font-weight: normal;
+}
+
+.warning p {
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+    max-width: 470px;
+    margin: 20px auto;
+}
+
+.choice {
+    padding: 12px 25px;
+    margin: 10px;
+    background: transparent;
+    border: 1px solid #444;
+    color: #888;
+    font-family: inherit;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.choice:hover {
+    color: white;
+    border-color: white;
+}
+
+/* AUTHOR DOCUMENT */
+
+.author-document {
+    display: none;
+    opacity: 0;
+    text-align: left;
+    animation: reveal 2s forwards;
+}
+
+.author-document.visible {
+    display: block;
+}
+
+.section {
+    margin: 42px 0;
+    padding: 0 10px;
+}
+
+.section-title {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.section p {
+    color: #777;
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.data {
+    color: #aaa;
+    font-size: 11px;
+    line-height: 2.5;
+    text-align: center;
+}
+
+.statement {
+    border-left: 1px solid #555;
+    padding: 15px 20px;
+    color: #888;
+    font-size: 12px;
+    line-height: 2;
+    font-style: italic;
+}
+
+.footer {
+    margin-top: 65px;
+    color: #383838;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes flicker {
+    0%, 95%, 100% { opacity: 1; }
+    96% { opacity: .4; }
+    97% { opacity: .9; }
+    98% { opacity: .3; }
+}
+
+@keyframes eyeFlicker {
+    0%, 90%, 100% { opacity: 1; }
+    92% { opacity: .2; }
+    94% { opacity: 1; }
+}
+
+@keyframes buttonPulse {
+    0%, 100% { box-shadow: 0 0 0 transparent; }
+    50% { box-shadow: 0 0 12px #222; }
+}
+
+@keyframes reveal {
+    0% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(15px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        ARCHIVE SYSTEM // DOCUMENT 004
+    </div>
+
+    <div class="logo">1009</div>
+
+    <div class="subtitle">
+        RESTRICTED AUTHOR RECORD
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="figure-area">
+        <div class="figure-shadow"></div>
+
+        <div class="figure">
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+
+            <div class="leg left"></div>
+            <div class="leg right"></div>
+
+            <div class="body-shape"></div>
+
+            <div class="shoulder-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="head"></div>
+
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+        </div>
+    </div>
+
+    <button class="open-button" onclick="openWarning()">
+        OPEN?
+    </button>
+
+    <div class="warning" id="warning">
+        <div class="warning-inner">
+            <h2>ARE YOU SURE?</h2>
+
+            <p>
+                If you open this, you let the author
+                know that you are now in his organization.
+            </p>
+
+            <button class="choice" onclick="cancelOpening()">
+                CANCEL
+            </button>
+
+            <button class="choice" onclick="revealDocument()">
+                CONTINUE
+            </button>
+        </div>
+    </div>
+
+    <div class="author-document" id="authorDocument">
+
+        <div class="divider"></div>
+
+        <h1 style="text-align:center; font-size:17px;
+        font-weight:normal; letter-spacing:4px;">
+            THE AUTHOR
+        </h1>
+
+        <div class="data">
+            DESIGNATION: 1009<br>
+            IDENTITY: UNKNOWN<br>
+            CLASSIFICATION: UNIDENTIFIED<br>
+            ROLE: CREATOR OF THE ARCHIVE
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                I — AUTHOR PROFILE
+            </div>
+
+            <p>
+                The individual identified as 1009 remains
+                an unexplained presence within the archive.
+                <br><br>
+                Its appearance is consistently represented
+                as a completely dark figure, possessing
+                two small points of light where its eyes
+                would presumably be.
+                <br><br>
+                No confirmed name, origin, age or physical
+                description has been recovered.
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                II — PRIMARY OBJECTIVE
+            </div>
+
+            <p>
+                1009 created the archive to preserve
+                information, observations and records
+                that would otherwise remain undiscovered.
+                <br><br>
+                Its documents are designed to encourage
+                investigation, interpretation and
+                independent thought.
+                <br><br>
+                The purpose of the archive is not to
+                provide every answer, but to make the
+                reader search for them.
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                III — ORIGIN AND HISTORY
+            </div>
+
+            <p>
+                Before the creation of the archive,
+                1009 existed without a known designation.
+                <br><br>
+                Its interest in forgotten, overlooked
+                and unexplored information eventually
+                led to the collection of isolated records.
+                <br><br>
+                What began as a simple collection
+                gradually became something structured.
+                <br><br>
+                Documents were written. Connections
+                were established. Hidden references
+                were introduced.
+                <br><br>
+                Eventually, the collection received
+                its designation:
+                <br><br>
+                <strong>1009.</strong>
+                <br><br>
+                The reason behind this number has not
+                been officially explained.
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                IV — PERSONAL STATEMENT
+            </div>
+
+            <div class="statement">
+                "I did not create this archive to be
+                understood immediately.
+                <br><br>
+                Information is easily ignored when
+                it is presented without purpose.
+                <br><br>
+                Every record has a reason to exist.
+                Every detail has a place.
+                <br><br>
+                If you have reached this document,
+                then you have already gone further
+                than most."
+                <br><br>
+                — 1009
+            </div>
+        </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer">
+        1009 ARCHIVE DIVISION // DOCUMENT 004
+    </div>
+
+</div>
+
+<script>
+function openWarning() {
+    document.getElementById("warning").classList.add("visible");
+}
+
+function cancelOpening() {
+    document.getElementById("warning").classList.remove("visible");
+}
+
+function revealDocument() {
+    const documentArea =
+        document.getElementById("authorDocument");
+
+    documentArea.classList.add("visible");
+
+    document.getElementById("warning").style.display = "none";
+
+    documentArea.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+</script>
+
+</body>
+</html>
