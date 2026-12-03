@@ -377,6 +377,7 @@ body::before {
     opacity: 0;
     visibility: hidden;
     transition: opacity .5s, visibility .5s;
+    overflow-y: auto;
 }
 
 .thanks-overlay.visible {
@@ -387,6 +388,8 @@ body::before {
 .thanks-box {
     width: 100%;
     max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
     padding: 30px;
     background: #080808;
     border: 1px solid #555;
@@ -415,11 +418,39 @@ body::before {
 }
 
 .thanks-signature {
-    color: #666;
-    font-size: 10px;
+    color: #aaa;
+    font-size: 11px;
     letter-spacing: 3px;
     text-align: right;
     margin-top: 28px;
+}
+
+.thanks-ending {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #292929;
+}
+
+.thanks-ending .not-end {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-style: italic;
+}
+
+.thanks-ending .date {
+    color: #ddd;
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-top: 22px;
+}
+
+.thanks-ending .time {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 10px;
 }
 
 .close-thanks {
@@ -698,6 +729,8 @@ body::before {
             A NOTE FROM THE AUTHOR
         </h2>
 
+        <!-- ORIGINAL THANK YOU MESSAGE -->
+
         <p>
             This project took me more than five months
             of thinking, planning, and developing.
@@ -726,6 +759,68 @@ body::before {
 
         <div class="thanks-signature">
             — THE AUTHOR
+        </div>
+
+        <!-- ADDITIONAL PERSONAL MESSAGE -->
+
+        <div class="divider"></div>
+
+        <p>
+            You are probably wondering: why five months?
+        </p>
+
+        <p>
+            "Learning how to code doesn't take that long,"
+            you might say.
+        </p>
+
+        <p>
+            But the thing is, I have a life outside of this
+            project too, and I'm quite forgetful most of
+            the time. It took me a while to think, research,
+            and figure out what kind of topics I could give
+            you to keep this experience interesting, so you
+            wouldn't fall asleep before even getting started.
+        </p>
+
+        <p>
+            On top of that, I had some personal problems,
+            and a lot of other things going on.
+        </p>
+
+        <p>
+            But none of that matters now. What matters is
+            that I finally finished this.
+        </p>
+
+        <p>
+            And if you've made it all the way here, I want
+            to thank you for taking the time to go through
+            all this nonsense xd.
+        </p>
+
+        <p>
+            <strong>Thank you. Seriously.</strong>
+        </p>
+
+        <div class="thanks-signature">
+            A NOTE FROM: DELTA
+        </div>
+
+        <!-- NEXT RECRUITMENT MESSAGE -->
+
+        <div class="thanks-ending">
+            <div class="not-end">
+                (THIS IS NOT THE END.)
+            </div>
+
+            <div class="date">
+                01.01.27
+            </div>
+
+            <div class="time">
+                1:00 PM AR
+            </div>
         </div>
 
         <button class="close-thanks" onclick="closeThanks()">
