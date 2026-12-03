@@ -4,127 +4,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>1009 // Archive System</title>
+<title>1009 — Archive Record</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   background: #050505;
-  color: #d8d8d8;
+  color: #c9c9c9;
   font-family: "Courier New", monospace;
-  margin: 0;
   padding: 35px 18px;
 }
 
 main {
-  max-width: 760px;
+  max-width: 720px;
   margin: auto;
 }
 
 header {
   text-align: center;
-  margin: 45px 0 65px;
+  margin-bottom: 45px;
 }
 
-h1 {
-  font-size: 42px;
-  letter-spacing: 15px;
-  font-weight: normal;
+.logo {
+  color: white;
+  font-size: 38px;
+  letter-spacing: 12px;
 }
 
 .subtitle {
-  color: #777;
+  color: #666;
   font-size: 11px;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
+  margin-top: 10px;
 }
 
 hr {
   border: 0;
   border-top: 1px solid #333;
-  margin: 35px 0;
+  margin: 30px 0;
 }
 
 h2 {
-  font-size: 14px;
-  font-weight: normal;
-  letter-spacing: 4px;
+  color: white;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+p {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 1.8;
   color: #aaa;
 }
 
-.intro {
-  text-align: center;
-  line-height: 2;
-  font-size: 13px;
-  margin-bottom: 50px;
+.entry {
+  border: 1px solid #292929;
+  background: #090909;
+  padding: 17px;
+  margin: 12px 0;
 }
 
-.section {
-  margin: 35px 0;
+.entry strong {
+  color: white;
+  display: block;
+  margin-bottom: 9px;
+  font-size: 12px;
 }
 
-.code {
-  background: #0b0b0b;
-  border: 1px solid #242424;
-  padding: 18px;
-  color: #c8c8c8;
-  font-size: 13px;
-  line-height: 2;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-.note {
-  color: #777;
-  font-size: 11px;
-  line-height: 2;
+.entry p {
+  margin: 0;
 }
 
 input {
   background: #080808;
+  border: 1px solid #444;
   color: white;
-  border: 1px solid #555;
-  padding: 14px;
+  padding: 12px;
   width: 100%;
-  font-family: inherit;
-  margin-top: 15px;
-  outline: none;
+  max-width: 340px;
+  font-family: monospace;
 }
 
 button {
-  background: #ddd;
-  color: #050505;
-  border: none;
-  padding: 13px 22px;
-  margin-top: 12px;
-  font-family: inherit;
+  display: block;
+  margin-top: 13px;
+  background: #111;
+  border: 1px solid #555;
+  color: white;
+  padding: 12px 22px;
+  font-family: monospace;
   cursor: pointer;
-  letter-spacing: 2px;
 }
 
 button:hover {
-  background: white;
+  background: #222;
 }
 
 #result {
-  margin-top: 25px;
-  text-align: center;
-  font-size: 13px;
-  line-height: 2;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #aaa;
 }
 
-a {
+#next {
+  display: none;
+  margin-top: 25px;
   color: white;
 }
 
 footer {
+  margin-top: 65px;
   text-align: center;
   color: #444;
   font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 90px;
+  letter-spacing: 2px;
 }
 </style>
 </head>
@@ -133,114 +127,100 @@ footer {
 <main>
 
 <header>
-  <h1>1009</h1>
-  <div class="subtitle">ARCHIVE SYSTEM // RECORD 001</div>
+  <div class="logo">1009</div>
+  <div class="subtitle">ARCHIVE SYSTEM // DOCUMENT 001</div>
 </header>
 
-<div class="intro">
-  <p>Not every sequence is random.</p>
-  <p>Not every answer is written in its original form.</p>
-  <p>Four fragments remain.</p>
-  <p>Only one order will reveal the destination.</p>
+<hr>
+
+<h2>CHAPTER I — THE INDEX</h2>
+
+<p>
+The archive does not store destinations.
+It stores references to destinations.
+</p>
+
+<p>
+A damaged index was recovered from the previous
+document. Four fragments remain. Only one sequence
+follows the archive's naming convention.
+</p>
+
+<hr>
+
+<div class="entry">
+  <strong>FRAGMENT A</strong>
+  <p>Every document begins with the same word.</p>
+</div>
+
+<div class="entry">
+  <strong>FRAGMENT B</strong>
+  <p>The word is followed by a hyphen and a three-digit number.</p>
+</div>
+
+<div class="entry">
+  <strong>FRAGMENT C</strong>
+  <p>The number identifies the document that comes immediately after this one.</p>
+</div>
+
+<div class="entry">
+  <strong>FRAGMENT D</strong>
+  <p>The archive uses HTML files. The extension is preceded by a period.</p>
 </div>
 
 <hr>
 
-<section class="section">
-  <h2>I // BINARY</h2>
-  <div class="code">
-01101101 01100101
-01101110 01110100
-  </div>
-</section>
+<h2>RECOVERED INDEX</h2>
 
-<section class="section">
-  <h2>II // HEXADECIMAL</h2>
-  <div class="code">
-2E 68 74 6D 6C
-  </div>
-</section>
+<p>
+The following pieces were found in the damaged index.
+Arrange them according to the four fragments above.
+</p>
 
-<section class="section">
-  <h2>III // BASE64</h2>
-  <div class="code">
-ZG9jdQ==
-  </div>
-</section>
-
-<section class="section">
-  <h2>IV // MORSE</h2>
-  <div class="code">
--....- / ----- / ----- / ..---
-  </div>
-</section>
-
-<hr>
-
-<section class="section">
-  <h2>V // THE ORDER</h2>
-  <div class="code">
-III — I — IV — II
-  </div>
-  <p class="note">
-  The symbols are older than the system.<br>
-  Their meaning is not the answer.<br>
-  Their position is.
+<div class="entry">
+  <strong>AVAILABLE PIECES</strong>
+  <p>
+  002<br>
+  document<br>
+  .html<br>
+  -
   </p>
-</section>
+</div>
 
-<section class="section">
-  <h2>VI // FINAL INSTRUCTION</h2>
-  <p class="note">
-  Decode each fragment independently.<br>
-  Arrange them according to the sequence.<br>
-  Preserve every character.<br>
-  The destination is a file, not a name.
-  </p>
-</section>
+<p>
+Enter the complete filename.
+</p>
 
-<hr>
+<input id="answer" type="text"
+placeholder="filename.extension"
+autocomplete="off">
 
-<section>
-  <h2>SUBMIT DESTINATION</h2>
-  <p class="note">
-  Enter the complete filename.
-  </p>
+<button onclick="checkAnswer()">SUBMIT</button>
 
-  <input
-    id="answer"
-    type="text"
-    placeholder="..."
-    autocomplete="off"
-  >
+<div id="result"></div>
 
-  <button onclick="checkAnswer()">SUBMIT</button>
-
-  <div id="result"></div>
-</section>
+<a id="next" href="document-002.html">
+[ OPEN RECOVERED DOCUMENT ]
+</a>
 
 <footer>
-1009 ARCHIVE SYSTEM — END OF RECORD 001
+1009 // ARCHIVE SYSTEM
 </footer>
 
 </main>
 
 <script>
 function checkAnswer() {
-  const answer = document
-    .getElementById("answer")
-    .value.trim()
-    .toLowerCase();
-
+  const answer = document.getElementById("answer").value.trim();
   const result = document.getElementById("result");
+  const next = document.getElementById("next");
 
-  if (answer === "document-002.html") {
-    result.innerHTML =
-      'RECORD ACCEPTED.<br>' +
-      'DESTINATION IDENTIFIED.<br><br>' +
-      '<a href="document-002.html">OPEN DOCUMENT 002</a>';
+  if (answer.toLowerCase() === "document-002.html") {
+    result.textContent = "REFERENCE ACCEPTED. DESTINATION RECOVERED.";
+    next.style.display = "block";
   } else {
-    result.textContent = "INVALID DESTINATION.";
+    result.textContent = "INVALID REFERENCE. THE INDEX REMAINS INCOMPLETE.";
+    next.style.display = "none";
   }
 }
 </script>
