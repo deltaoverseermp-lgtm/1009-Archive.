@@ -89,8 +89,6 @@ h1 {
     animation: rotate 8s linear infinite;
 }
 
-/* BUTTONS */
-
 .action-button {
     display: block;
     width: 100%;
@@ -110,8 +108,6 @@ h1 {
     color: white;
 }
 
-/* SLIDING PANELS */
-
 .panel {
     max-height: 0;
     opacity: 0;
@@ -129,8 +125,6 @@ h1 {
 .panel-inner {
     padding: 25px 5px;
 }
-
-/* INPUT */
 
 input {
     width: 100%;
@@ -156,8 +150,6 @@ input:focus {
     font-size: 11px;
 }
 
-/* LINKS */
-
 .glitch-link {
     display: none;
     margin: 25px auto;
@@ -170,8 +162,6 @@ input:focus {
 .glitch-link:hover {
     text-shadow: 3px 0 red, -3px 0 cyan;
 }
-
-/* RIDDLE */
 
 .riddle-button.glitched {
     animation: buttonGlitch .6s steps(2, end) 3;
@@ -188,7 +178,7 @@ input:focus {
 }
 
 .riddle-content.visible {
-    max-height: 650px;
+    max-height: 750px;
     opacity: 1;
     transform: translateY(0);
 }
@@ -204,6 +194,23 @@ input:focus {
     text-align: left;
     max-width: 470px;
     margin: 30px auto;
+}
+
+.clue {
+    padding: 15px;
+    border-bottom: 1px solid #222;
+}
+
+.clue a {
+    color: #aaa;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.clue a:hover {
+    color: white;
+    text-shadow: 2px 0 red, -2px 0 cyan;
 }
 
 .footer {
@@ -257,16 +264,22 @@ input:focus {
 </head>
 
 <body>
+
 <div class="container">
 
-    <div class="header">ARCHIVE SYSTEM // DOCUMENT 003</div>
+    <div class="header">
+        ARCHIVE SYSTEM // DOCUMENT 003
+    </div>
 
     <div class="logo">1009</div>
     <div class="subtitle">RESTRICTED ARCHIVE</div>
 
     <div class="divider"></div>
 
-    <div class="signal">SIGNAL DETECTED — CONNECTION UNSTABLE</div>
+    <div class="signal">
+        SIGNAL DETECTED — CONNECTION UNSTABLE
+    </div>
+
     <div class="symbol">◈</div>
 
     <h1>THE SEALED RECORD</h1>
@@ -278,9 +291,10 @@ input:focus {
         The archive has detected an attempt to access a restricted document.
     </div>
 
-    <!-- DOCUMENT 004 ACCESS -->
+    <!-- DOCUMENT 004 -->
 
-    <button class="action-button" onclick="togglePanel('documentPanel')">
+    <button class="action-button"
+        onclick="togglePanel('documentPanel')">
         [ OPEN RESTRICTED RECORD ]
     </button>
 
@@ -288,6 +302,7 @@ input:focus {
         <div class="panel-inner">
 
             <div class="divider"></div>
+
             <h1>AUTHORIZATION REQUIRED</h1>
 
             <div class="description">
@@ -310,8 +325,9 @@ input:focus {
 
             <div class="message" id="message"></div>
 
-            <a class="glitch-link" id="secretLink"
-               href="document-004.html">
+            <a class="glitch-link"
+                id="secretLink"
+                href="document-004.html">
                 ▒ ACCESS DOCUMENT 004 ▒
             </a>
 
@@ -320,10 +336,11 @@ input:focus {
 
     <div class="divider"></div>
 
-    <!-- OTHER THREE RECORDS -->
+    <!-- HIDDEN RIDDLE -->
 
-    <button class="action-button" id="riddleButton"
-            onclick="openRiddle()">
+    <button class="action-button"
+        id="riddleButton"
+        onclick="openRiddle()">
         [ OPEN RIDDLE ]
     </button>
 
@@ -342,23 +359,32 @@ input:focus {
 
             <div class="clues">
 
-                <p>
-                    <span style="color:#aaa;">I — THE SHELF</span><br>
+                <div class="clue">
+                    <a href="page-a.html">
+                        I — THE SHELF
+                    </a>
+                    <br>
                     A place where forgotten things are kept.<br>
                     Not every book is meant to be opened.
-                </p>
+                </div>
 
-                <p>
-                    <span style="color:#aaa;">II — THE LETTER</span><br>
+                <div class="clue">
+                    <a href="page-b.html">
+                        II — THE LETTER
+                    </a>
+                    <br>
                     A message survives its author.<br>
                     Its words remain, even when its sender is gone.
-                </p>
+                </div>
 
-                <p>
-                    <span style="color:#aaa;">III — THE MEMORY</span><br>
+                <div class="clue">
+                    <a href="page-c.html">
+                        III — THE MEMORY
+                    </a>
+                    <br>
                     What remains when the record disappears?<br>
                     What can be carried, but never touched?
-                </p>
+                </div>
 
             </div>
 
@@ -379,8 +405,7 @@ input:focus {
 
 <script>
 function togglePanel(id) {
-    const panel = document.getElementById(id);
-    panel.classList.toggle("open");
+    document.getElementById(id).classList.toggle("open");
 }
 
 function checkDocument(event) {
