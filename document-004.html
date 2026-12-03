@@ -338,6 +338,107 @@ body::before {
     letter-spacing: 3px;
 }
 
+/* THANK YOU BUTTON */
+
+.thanks-button {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 20;
+    padding: 12px 15px;
+    background: rgba(5,5,5,.95);
+    border: 1px solid #444;
+    color: #888;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.thanks-button:hover {
+    color: #eee;
+    border-color: #aaa;
+    background: #111;
+}
+
+/* THANK YOU MESSAGE */
+
+.thanks-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s, visibility .5s;
+}
+
+.thanks-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.thanks-box {
+    width: 100%;
+    max-width: 480px;
+    padding: 30px;
+    background: #080808;
+    border: 1px solid #555;
+    text-align: left;
+    transform: translateY(15px);
+    transition: transform .5s;
+}
+
+.thanks-overlay.visible .thanks-box {
+    transform: translateY(0);
+}
+
+.thanks-title {
+    color: #ddd;
+    font-size: 16px;
+    letter-spacing: 3px;
+    font-weight: normal;
+    margin: 0 0 25px;
+}
+
+.thanks-box p {
+    color: #999;
+    font-size: 12px;
+    line-height: 2.1;
+    margin: 16px 0;
+}
+
+.thanks-signature {
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-align: right;
+    margin-top: 28px;
+}
+
+.close-thanks {
+    display: block;
+    margin: 25px 0 0 auto;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #444;
+    color: #888;
+    font-family: inherit;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.close-thanks:hover {
+    color: white;
+    border-color: white;
+}
+
 /* ANIMATIONS */
 
 @keyframes float {
@@ -373,6 +474,19 @@ body::before {
         opacity: 1;
         filter: blur(0);
         transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .thanks-button {
+        right: 10px;
+        bottom: 10px;
+        font-size: 9px;
+        padding: 10px;
+    }
+
+    .thanks-box {
+        padding: 22px;
     }
 }
 
@@ -567,6 +681,60 @@ body::before {
 
 </div>
 
+<!-- THANK YOU BUTTON -->
+
+<button class="thanks-button" onclick="openThanks()">
+    A NOTE FROM THE AUTHOR
+</button>
+
+<!-- THANK YOU MESSAGE -->
+
+<div class="thanks-overlay" id="thanksOverlay"
+     onclick="closeThanksOutside(event)">
+
+    <div class="thanks-box">
+
+        <h2 class="thanks-title">
+            A NOTE FROM THE AUTHOR
+        </h2>
+
+        <p>
+            This project took me more than five months
+            of thinking, planning, and developing.
+        </p>
+
+        <p>
+            Every detail, every document, and every
+            puzzle was shaped through countless ideas
+            and revisions.
+        </p>
+
+        <p>
+            If you made it this far, I want to thank you
+            for taking part in something that took so
+            much time and thought to create.
+        </p>
+
+        <p>
+            Your participation means more than you
+            might think.
+        </p>
+
+        <p>
+            <strong>Thank you for being here.</strong>
+        </p>
+
+        <div class="thanks-signature">
+            — THE AUTHOR
+        </div>
+
+        <button class="close-thanks" onclick="closeThanks()">
+            CLOSE
+        </button>
+
+    </div>
+</div>
+
 <script>
 function openWarning() {
     document.getElementById("warning").classList.add("visible");
@@ -589,6 +757,28 @@ function revealDocument() {
         block: "start"
     });
 }
+
+function openThanks() {
+    document.getElementById("thanksOverlay")
+        .classList.add("visible");
+}
+
+function closeThanks() {
+    document.getElementById("thanksOverlay")
+        .classList.remove("visible");
+}
+
+function closeThanksOutside(event) {
+    if (event.target.id === "thanksOverlay") {
+        closeThanks();
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeThanks();
+    }
+});
 </script>
 
 </body>
