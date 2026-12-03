@@ -7,221 +7,307 @@
 <title>1009 — Archive Record</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
-  background: #050505;
-  color: #c9c9c9;
-  font-family: "Courier New", monospace;
-  padding: 35px 18px;
+    margin: 0;
+    min-height: 100vh;
+    background: #050505;
+    color: #d0d0d0;
+    font-family: "Courier New", monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-main {
-  max-width: 720px;
-  margin: auto;
+.container {
+    width: 90%;
+    max-width: 720px;
+    padding: 45px 20px;
+    text-align: center;
 }
 
-header {
-  text-align: center;
-  margin-bottom: 45px;
+.header {
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 45px;
 }
 
 .logo {
-  color: white;
-  font-size: 38px;
-  letter-spacing: 12px;
+    font-size: 43px;
+    letter-spacing: 13px;
+    color: #eee;
 }
 
 .subtitle {
-  color: #666;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 10px;
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 12px;
 }
 
-hr {
-  border: 0;
-  border-top: 1px solid #333;
-  margin: 30px 0;
+.line {
+    width: 65%;
+    height: 1px;
+    background: #333;
+    margin: 35px auto;
 }
 
-h2 {
-  color: white;
-  font-size: 16px;
-  letter-spacing: 2px;
+h1 {
+    font-size: 17px;
+    font-weight: normal;
+    letter-spacing: 4px;
 }
 
-p {
-  font-family: Georgia, serif;
-  font-size: 15px;
-  line-height: 1.8;
-  color: #aaa;
+.description {
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+    max-width: 480px;
+    margin: 25px auto;
 }
 
-.entry {
-  border: 1px solid #292929;
-  background: #090909;
-  padding: 17px;
-  margin: 12px 0;
+.clues {
+    margin: 35px auto;
+    max-width: 480px;
+    text-align: left;
+    color: #888;
+    font-size: 12px;
+    line-height: 2.2;
 }
 
-.entry strong {
-  color: white;
-  display: block;
-  margin-bottom: 9px;
-  font-size: 12px;
+.fragments {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 35px auto;
+    max-width: 470px;
 }
 
-.entry p {
-  margin: 0;
+.fragment {
+    border: 1px solid #292929;
+    padding: 17px 8px;
+    background: #080808;
+}
+
+.fragment-title {
+    color: #555;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+}
+
+.fragment-code {
+    color: #aaa;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+.order {
+    color: #aaa;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin: 30px 0;
 }
 
 input {
-  background: #080808;
-  border: 1px solid #444;
-  color: white;
-  padding: 12px;
-  width: 100%;
-  max-width: 340px;
-  font-family: monospace;
+    width: 100%;
+    max-width: 370px;
+    padding: 15px;
+    background: #080808;
+    border: 1px solid #333;
+    color: #ddd;
+    text-align: center;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #888;
 }
 
 button {
-  display: block;
-  margin-top: 13px;
-  background: #111;
-  border: 1px solid #555;
-  color: white;
-  padding: 12px 22px;
-  font-family: monospace;
-  cursor: pointer;
+    display: block;
+    margin: 15px auto;
+    padding: 13px 30px;
+    background: #111;
+    border: 1px solid #444;
+    color: #aaa;
+    font-family: inherit;
+    letter-spacing: 3px;
+    cursor: pointer;
 }
 
 button:hover {
-  background: #222;
+    color: white;
+    border-color: #aaa;
 }
 
-#result {
-  margin-top: 20px;
-  font-size: 12px;
-  color: #aaa;
+#message {
+    min-height: 25px;
+    margin-top: 20px;
+    color: #777;
+    font-size: 11px;
 }
 
-#next {
-  display: none;
-  margin-top: 25px;
-  color: white;
+#nextLink {
+    display: none;
+    color: #ddd;
+    text-decoration: none;
+    letter-spacing: 3px;
+    margin-top: 20px;
+    font-size: 13px;
 }
 
-footer {
-  margin-top: 65px;
-  text-align: center;
-  color: #444;
-  font-size: 10px;
-  letter-spacing: 2px;
+#nextLink:hover {
+    text-shadow: 2px 0 red, -2px 0 cyan;
+}
+
+.footer {
+    color: #444;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 55px;
+}
+
+@media (max-width: 450px) {
+    .fragments {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
 
 <body>
-<main>
 
-<header>
-  <div class="logo">1009</div>
-  <div class="subtitle">ARCHIVE SYSTEM // DOCUMENT 001</div>
-</header>
+<div class="container">
 
-<hr>
+    <div class="header">
+        ARCHIVE SYSTEM // DOCUMENT 001
+    </div>
 
-<h2>CHAPTER I — THE INDEX</h2>
+    <div class="logo">1009</div>
 
-<p>
-The archive does not store destinations.
-It stores references to destinations.
-</p>
+    <div class="subtitle">
+        CHAPTER I — THE INDEX
+    </div>
 
-<p>
-A damaged index was recovered from the previous
-document. Four fragments remain. Only one sequence
-follows the archive's naming convention.
-</p>
+    <div class="line"></div>
 
-<hr>
+    <h1>THE FIRST RECORD</h1>
 
-<div class="entry">
-  <strong>FRAGMENT A</strong>
-  <p>Every document begins with the same word.</p>
+    <div class="description">
+        Four fragments have been recovered.<br>
+        None of them are arranged correctly.
+        <br><br>
+        The archive does not provide answers.<br>
+        It only preserves what remains.
+    </div>
+
+    <div class="clues">
+        <div>I. Every document begins with the same word.</div>
+        <div>II. The file extension is preceded by a period.</div>
+        <div>III. The first fragment identifies the document.</div>
+        <div>IV. The final fragment contains its number.</div>
+    </div>
+
+    <div class="fragments">
+
+        <div class="fragment">
+            <div class="fragment-title">I // BASE 2</div>
+            <div class="fragment-code">
+                01101101 01100101 01101110 01110100
+            </div>
+        </div>
+
+        <div class="fragment">
+            <div class="fragment-title">II // BASE 16</div>
+            <div class="fragment-code">
+                2e68746d6c
+            </div>
+        </div>
+
+        <div class="fragment">
+            <div class="fragment-title">III // BASE 64</div>
+            <div class="fragment-code">
+                ZG9jdQ==
+            </div>
+        </div>
+
+        <div class="fragment">
+            <div class="fragment-title">IV // MORSE</div>
+            <div class="fragment-code">
+                -....- ----- ----- ..--- 
+            </div>
+        </div>
+
+    </div>
+
+    <div class="description">
+        The order of recovery is not the order of appearance.
+    </div>
+
+    <div class="order">
+        III — I — IV — II
+    </div>
+
+    <div class="line"></div>
+
+    <h1>RECONSTRUCT THE FILE</h1>
+
+    <div class="description">
+        Enter the complete filename.
+    </div>
+
+    <form onsubmit="checkAnswer(event)">
+        <input
+            type="text"
+            id="answer"
+            placeholder="ENTER FILENAME"
+            autocomplete="off"
+            spellcheck="false"
+        >
+
+        <button type="submit">VERIFY</button>
+    </form>
+
+    <div id="message"></div>
+
+    <a id="nextLink" href="document-002.html">
+        ACCESS DOCUMENT 002
+    </a>
+
+    <div class="footer">
+        1009 ARCHIVE DIVISION // END OF RECORD
+    </div>
+
 </div>
-
-<div class="entry">
-  <strong>FRAGMENT B</strong>
-  <p>The word is followed by a hyphen and a three-digit number.</p>
-</div>
-
-<div class="entry">
-  <strong>FRAGMENT C</strong>
-  <p>The number identifies the document that comes immediately after this one.</p>
-</div>
-
-<div class="entry">
-  <strong>FRAGMENT D</strong>
-  <p>The archive uses HTML files. The extension is preceded by a period.</p>
-</div>
-
-<hr>
-
-<h2>RECOVERED INDEX</h2>
-
-<p>
-The following pieces were found in the damaged index.
-Arrange them according to the four fragments above.
-</p>
-
-<div class="entry">
-  <strong>AVAILABLE PIECES</strong>
-  <p>
-  002<br>
-  document<br>
-  .html<br>
-  -
-  </p>
-</div>
-
-<p>
-Enter the complete filename.
-</p>
-
-<input id="answer" type="text"
-placeholder="filename.extension"
-autocomplete="off">
-
-<button onclick="checkAnswer()">SUBMIT</button>
-
-<div id="result"></div>
-
-<a id="next" href="document-002.html">
-[ OPEN RECOVERED DOCUMENT ]
-</a>
-
-<footer>
-1009 // ARCHIVE SYSTEM
-</footer>
-
-</main>
 
 <script>
-function checkAnswer() {
-  const answer = document.getElementById("answer").value.trim();
-  const result = document.getElementById("result");
-  const next = document.getElementById("next");
+function checkAnswer(event) {
+    event.preventDefault();
 
-  if (answer.toLowerCase() === "document-002.html") {
-    result.textContent = "REFERENCE ACCEPTED. DESTINATION RECOVERED.";
-    next.style.display = "block";
-  } else {
-    result.textContent = "INVALID REFERENCE. THE INDEX REMAINS INCOMPLETE.";
-    next.style.display = "none";
-  }
+    const answer = document
+        .getElementById("answer")
+        .value.trim();
+
+    const message = document.getElementById("message");
+    const link = document.getElementById("nextLink");
+
+    if (answer === "document-002.html") {
+        message.textContent = "IDENTIFIER ACCEPTED";
+        message.style.color = "#aaa";
+        link.style.display = "block";
+    } else {
+        message.textContent = "INVALID IDENTIFIER // ACCESS DENIED";
+        message.style.color = "#777";
+        link.style.display = "none";
+    }
 }
 </script>
 
