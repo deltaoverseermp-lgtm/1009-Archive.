@@ -1,25 +1,180 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1009 — Document 003</title>
+
 <style>
-.riddle-button {
-    display: block;
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #050505 !important;
+    color: #d6d6d6;
+    font-family: "Courier New", monospace;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 720px;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.header {
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 45px;
+}
+
+.logo {
+    font-size: 48px;
+    letter-spacing: 14px;
+    animation: flicker 4s infinite;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 12px;
+}
+
+.divider {
+    width: 65%;
+    height: 1px;
+    background: #333;
     margin: 35px auto;
-    padding: 16px 30px;
+}
+
+h1 {
+    font-size: 18px;
+    font-weight: normal;
+    letter-spacing: 4px;
+}
+
+.description {
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+    max-width: 480px;
+    margin: 25px auto;
+}
+
+.signal {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 3px;
+    animation: flicker 2s infinite;
+}
+
+.symbol {
+    font-size: 32px;
+    margin: 25px;
+    color: #888;
+    animation: rotate 8s linear infinite;
+}
+
+/* BUTTONS */
+
+.action-button {
+    display: block;
+    width: 100%;
+    max-width: 370px;
+    margin: 30px auto;
+    padding: 16px;
     background: #080808;
     border: 1px solid #444;
     color: #aaa;
-    font-family: "Courier New", monospace;
-    letter-spacing: 4px;
+    font-family: inherit;
+    letter-spacing: 3px;
     cursor: pointer;
-    transition: 0.3s;
 }
 
-.riddle-button:hover {
+.action-button:hover {
     border-color: #aaa;
     color: white;
 }
 
+/* SLIDING PANELS */
+
+.panel {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-20px);
+    transition: max-height 1s ease, opacity .8s ease, transform 1s ease;
+}
+
+.panel.open {
+    max-height: 650px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.panel-inner {
+    padding: 25px 5px;
+}
+
+/* INPUT */
+
+input {
+    width: 100%;
+    max-width: 390px;
+    padding: 15px;
+    background: #080808 !important;
+    border: 1px solid #444;
+    color: white !important;
+    text-align: center;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #aaa;
+}
+
+.message {
+    min-height: 25px;
+    margin-top: 20px;
+    color: #888;
+    font-size: 11px;
+}
+
+/* LINKS */
+
+.glitch-link {
+    display: none;
+    margin: 25px auto;
+    color: #ddd;
+    text-decoration: none;
+    letter-spacing: 4px;
+    animation: glitch .6s infinite;
+}
+
+.glitch-link:hover {
+    text-shadow: 3px 0 red, -3px 0 cyan;
+}
+
+/* RIDDLE */
+
 .riddle-button.glitched {
-    animation: buttonGlitch 0.6s steps(2, end) 3;
+    animation: buttonGlitch .6s steps(2, end) 3;
     color: white;
     text-shadow: 2px 0 red, -2px 0 cyan;
 }
@@ -28,21 +183,52 @@
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    transform: translateY(-15px);
-    transition:
-        max-height 1.2s ease,
-        opacity 0.8s ease,
-        transform 1s ease;
+    transform: translateY(-20px);
+    transition: max-height 1.2s ease, opacity .8s ease, transform 1s ease;
 }
 
 .riddle-content.visible {
-    max-height: 600px;
+    max-height: 650px;
     opacity: 1;
     transform: translateY(0);
 }
 
 .riddle-content.visible .riddle-inner {
-    animation: textGlitch 0.8s ease 1;
+    animation: textGlitch .8s ease;
+}
+
+.clues {
+    color: #888;
+    font-size: 12px;
+    line-height: 2;
+    text-align: left;
+    max-width: 470px;
+    margin: 30px auto;
+}
+
+.footer {
+    color: #444;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 55px;
+}
+
+@keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: .35; }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes glitch {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(2px); }
+    50% { transform: translateX(-2px); }
+    75% { transform: translateX(1px); }
+    100% { transform: translateX(0); }
 }
 
 @keyframes buttonGlitch {
@@ -55,82 +241,166 @@
 }
 
 @keyframes textGlitch {
-    0% {
-        opacity: 0;
-        filter: blur(5px);
-        text-shadow: 4px 0 red, -4px 0 cyan;
-    }
-    40% {
-        opacity: 0.5;
-        filter: blur(2px);
-        transform: translateX(3px);
-    }
-    70% {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateX(-2px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateX(0);
+    0% { opacity: 0; filter: blur(5px); }
+    40% { opacity: .5; transform: translateX(3px); }
+    70% { opacity: 1; transform: translateX(-2px); }
+    100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }
 </style>
+</head>
 
-<div class="divider"></div>
+<body>
+<div class="container">
 
-<button
-    class="riddle-button"
-    id="riddleButton"
-    onclick="openRiddle()">
-    [ OPEN RIDDLE ]
-</button>
+    <div class="header">ARCHIVE SYSTEM // DOCUMENT 003</div>
 
-<div class="riddle-content" id="riddleContent">
-    <div class="riddle-inner">
+    <div class="logo">1009</div>
+    <div class="subtitle">RESTRICTED ARCHIVE</div>
 
-        <h1>THREE REMAINING RECORDS</h1>
+    <div class="divider"></div>
 
-        <div class="description">
-            Three records remain outside the main archive.
-            Their locations have been concealed.
-            <br><br>
-            The words below are not answers.
-            They are the keys to finding them.
-        </div>
+    <div class="signal">SIGNAL DETECTED — CONNECTION UNSTABLE</div>
+    <div class="symbol">◈</div>
 
-        <div class="clues">
+    <h1>THE SEALED RECORD</h1>
 
-            <p>
-                <span style="color:#aaa;">I — THE SHELF</span><br>
-                A place where forgotten things are kept.<br>
-                Not every book is meant to be opened.
-            </p>
-
-            <p>
-                <span style="color:#aaa;">II — THE LETTER</span><br>
-                A message survives its author.<br>
-                Its words remain, even when its sender is gone.
-            </p>
-
-            <p>
-                <span style="color:#aaa;">III — THE MEMORY</span><br>
-                What remains when the record disappears?<br>
-                What can be carried, but never touched?
-            </p>
-
-        </div>
-
-        <div class="description">
-            Three words. Three destinations.
-            <br>
-            Search where the archive has hidden them.
-        </div>
-
+    <div class="description">
+        Some records were never intended to be accessed.<br>
+        Others were simply never meant to be found.
+        <br><br>
+        The archive has detected an attempt to access a restricted document.
     </div>
+
+    <!-- DOCUMENT 004 ACCESS -->
+
+    <button class="action-button" onclick="togglePanel('documentPanel')">
+        [ OPEN RESTRICTED RECORD ]
+    </button>
+
+    <div class="panel" id="documentPanel">
+        <div class="panel-inner">
+
+            <div class="divider"></div>
+            <h1>AUTHORIZATION REQUIRED</h1>
+
+            <div class="description">
+                ENTER THE COMPLETE DOCUMENT IDENTIFIER
+            </div>
+
+            <form onsubmit="checkDocument(event)">
+                <input
+                    id="answer"
+                    type="text"
+                    placeholder="ENTER DOCUMENT NAME"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <button class="action-button" type="submit">
+                    VERIFY
+                </button>
+            </form>
+
+            <div class="message" id="message"></div>
+
+            <a class="glitch-link" id="secretLink"
+               href="document-004.html">
+                ▒ ACCESS DOCUMENT 004 ▒
+            </a>
+
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- OTHER THREE RECORDS -->
+
+    <button class="action-button" id="riddleButton"
+            onclick="openRiddle()">
+        [ OPEN RIDDLE ]
+    </button>
+
+    <div class="riddle-content" id="riddleContent">
+        <div class="riddle-inner">
+
+            <h1>THREE REMAINING RECORDS</h1>
+
+            <div class="description">
+                Three records remain outside the main archive.
+                Their locations have been concealed.
+                <br><br>
+                The words below are not answers.
+                They are the keys to finding them.
+            </div>
+
+            <div class="clues">
+
+                <p>
+                    <span style="color:#aaa;">I — THE SHELF</span><br>
+                    A place where forgotten things are kept.<br>
+                    Not every book is meant to be opened.
+                </p>
+
+                <p>
+                    <span style="color:#aaa;">II — THE LETTER</span><br>
+                    A message survives its author.<br>
+                    Its words remain, even when its sender is gone.
+                </p>
+
+                <p>
+                    <span style="color:#aaa;">III — THE MEMORY</span><br>
+                    What remains when the record disappears?<br>
+                    What can be carried, but never touched?
+                </p>
+
+            </div>
+
+            <div class="description">
+                Three words. Three destinations.
+                <br>
+                Search where the archive has hidden them.
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        1009 ARCHIVE DIVISION // RECORD 003
+    </div>
+
 </div>
 
 <script>
+function togglePanel(id) {
+    const panel = document.getElementById(id);
+    panel.classList.toggle("open");
+}
+
+function checkDocument(event) {
+    event.preventDefault();
+
+    const answer = document.getElementById("answer").value.trim();
+    const message = document.getElementById("message");
+    const link = document.getElementById("secretLink");
+
+    if (answer === "document-004.html") {
+        message.textContent = "IDENTIFIER ACCEPTED // RECORD RECOVERED";
+        message.style.color = "#aaa";
+        link.style.display = "block";
+    } else {
+        message.textContent = "ERROR // DOCUMENT NOT RECOGNIZED";
+        message.style.color = "#777";
+        link.style.display = "none";
+    }
+}
+
 function openRiddle() {
     const button = document.getElementById("riddleButton");
     const content = document.getElementById("riddleContent");
@@ -144,7 +414,9 @@ function openRiddle() {
         content.classList.add("visible");
         button.textContent = "[ RECORD UNSEALED ]";
         button.disabled = true;
-        button.style.cursor = "default";
     }, 650);
 }
 </script>
+
+</body>
+</html>
