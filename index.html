@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>1009 — Archive Record</title>
+<title>ARCHIVE 1.</title>
 
 <style>
 * {
@@ -15,170 +15,157 @@ body {
     margin: 0;
     min-height: 100vh;
     background: #050505;
-    color: #d0d0d0;
+    color: #dedede;
     font-family: "Courier New", monospace;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(255,255,255,0.018) 1px,
+        transparent 3px
+    );
 }
 
 .container {
-    width: 90%;
-    max-width: 720px;
-    padding: 45px 20px;
+    width: min(700px, 90%);
+    margin: 0 auto;
+    padding: 90px 0;
     text-align: center;
 }
 
-.header {
-    color: #666;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-bottom: 45px;
+.fade {
+    opacity: 0;
+    animation: appear 1.5s forwards;
 }
 
-.logo {
-    font-size: 43px;
-    letter-spacing: 13px;
-    color: #eee;
-}
-
-.subtitle {
-    color: #666;
-    font-size: 10px;
-    letter-spacing: 4px;
-    margin-top: 12px;
-}
-
-.line {
-    width: 65%;
-    height: 1px;
-    background: #333;
-    margin: 35px auto;
+@keyframes appear {
+    to { opacity: 1; }
 }
 
 h1 {
-    font-size: 17px;
+    font-size: 34px;
+    letter-spacing: 7px;
     font-weight: normal;
-    letter-spacing: 4px;
 }
 
-.description {
+.subtitle {
     color: #777;
-    font-size: 12px;
-    line-height: 2;
-    max-width: 480px;
-    margin: 25px auto;
+    letter-spacing: 4px;
+    font-size: 13px;
 }
 
-.clues {
-    margin: 35px auto;
-    max-width: 480px;
-    text-align: left;
-    color: #888;
-    font-size: 12px;
-    line-height: 2.2;
+.line {
+    height: 1px;
+    background: #333;
+    margin: 35px 0;
 }
 
-.fragments {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 35px auto;
-    max-width: 470px;
-}
-
-.fragment {
-    border: 1px solid #292929;
-    padding: 17px 8px;
-    background: #080808;
-}
-
-.fragment-title {
-    color: #555;
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-bottom: 13px;
-}
-
-.fragment-code {
-    color: #aaa;
-    font-size: 11px;
-    overflow-wrap: anywhere;
+p {
     line-height: 1.8;
-}
-
-.order {
     color: #aaa;
-    letter-spacing: 3px;
-    font-size: 13px;
-    margin: 30px 0;
 }
 
-input {
-    width: 100%;
-    max-width: 370px;
-    padding: 15px;
-    background: #080808;
-    border: 1px solid #333;
+a {
     color: #ddd;
-    text-align: center;
-    font-family: inherit;
-    font-size: 13px;
-    outline: none;
+    text-decoration: none;
+    border-bottom: 1px solid #777;
+    transition: 0.3s;
 }
 
-input:focus {
-    border-color: #888;
+a:hover {
+    color: white;
+    border-color: white;
+    text-shadow: 0 0 8px white;
 }
 
 button {
-    display: block;
-    margin: 15px auto;
-    padding: 13px 30px;
-    background: #111;
-    border: 1px solid #444;
-    color: #aaa;
+    background: transparent;
+    color: #ddd;
+    border: 1px solid #555;
+    padding: 13px 27px;
     font-family: inherit;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     cursor: pointer;
+    transition: 0.3s;
+    margin-top: 18px;
 }
 
 button:hover {
+    background: #ddd;
+    color: #050505;
+    box-shadow: 0 0 18px rgba(255,255,255,0.15);
+}
+
+input {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 25px auto 10px;
+    padding: 14px;
+    background: #090909;
+    border: 1px solid #444;
     color: white;
+    outline: none;
+    font-family: inherit;
+    text-align: center;
+}
+
+input:focus {
     border-color: #aaa;
 }
 
-#message {
+.hidden {
+    display: none;
+}
+
+.section {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 1s, transform 1s;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.small {
+    font-size: 11px;
+    color: #555;
+    letter-spacing: 2px;
+}
+
+.riddle {
+    margin-top: 40px;
+    padding: 25px 15px;
+    border: 1px solid #292929;
+    background: #080808;
+}
+
+#feedback {
     min-height: 25px;
     margin-top: 20px;
-    color: #777;
-    font-size: 11px;
-}
-
-#nextLink {
-    display: none;
-    color: #ddd;
-    text-decoration: none;
-    letter-spacing: 3px;
-    margin-top: 20px;
     font-size: 13px;
+    color: #aaa;
 }
 
-#nextLink:hover {
-    text-shadow: 2px 0 red, -2px 0 cyan;
+#nextPage {
+    display: none;
 }
 
-.footer {
-    color: #444;
+footer {
+    margin-top: 90px;
+    color: #333;
     font-size: 10px;
-    letter-spacing: 3px;
-    margin-top: 55px;
-}
-
-@media (max-width: 450px) {
-    .fragments {
-        grid-template-columns: 1fr;
-    }
+    letter-spacing: 2px;
 }
 </style>
 </head>
@@ -187,128 +174,163 @@ button:hover {
 
 <div class="container">
 
-    <div class="header">
-        ARCHIVE SYSTEM // DOCUMENT 001
+    <div id="intro" class="fade">
+
+        <h1>ARCHIVE 1.</h1>
+
+        <div class="subtitle">Document-001</div>
+
+        <div class="line"></div>
+
+        <p>Enter this link first:</p>
+
+        <p>
+            <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdFl7t2lM5tSayy1FkZGUFA-t1Xvvx_J2-HKBUc2ETrb7_4_w/viewform"
+            target="_blank"
+            rel="noopener noreferrer">
+                [ PARTICIPANT REGISTRATION ]
+            </a>
+        </p>
+
+        <p class="small">
+            COMPLETE THE REGISTRATION BEFORE PROCEEDING.
+        </p>
+
+        <div class="line"></div>
+
+        <p>When you finished, press the next button:</p>
+
+        <button onclick="openRiddle()">
+            FIRST RIDDLE
+        </button>
+
     </div>
 
-    <div class="logo">1009</div>
 
-    <div class="subtitle">
-        CHAPTER I — THE INDEX
-    </div>
+    <div id="riddleSection" class="section hidden">
 
-    <div class="line"></div>
+        <div class="line"></div>
 
-    <h1>THE FIRST RECORD</h1>
+        <div class="small">RECORD 001 // FIRST TEST</div>
 
-    <div class="description">
-        Four fragments have been recovered.<br>
-        None of them are arranged correctly.
-        <br><br>
-        The archive does not provide answers.<br>
-        It only preserves what remains.
-    </div>
+        <h1 style="font-size:25px; letter-spacing:4px;">
+            ABSENT WITNESS
+        </h1>
 
-    <div class="clues">
-        <div>I. Every document begins with the same word.</div>
-        <div>II. The file extension is preceded by a period.</div>
-        <div>III. The first fragment identifies the document.</div>
-        <div>IV. The final fragment contains its number.</div>
-    </div>
+        <div class="riddle">
 
-    <div class="fragments">
+            <p>
+                I exist only when something is missing.
+            </p>
 
-        <div class="fragment">
-            <div class="fragment-title">I // BASE 2</div>
-            <div class="fragment-code">
-                01101101 01100101 01101110 01110100
-            </div>
+            <p>
+                I can be noticed, but never held.
+            </p>
+
+            <p>
+                The more carefully you search for me,
+                the more obvious I become.
+            </p>
+
+            <p style="color:white;">
+                What am I?
+            </p>
+
         </div>
 
-        <div class="fragment">
-            <div class="fragment-title">II // BASE 16</div>
-            <div class="fragment-code">
-                2e68746d6c
-            </div>
-        </div>
+        <p class="small">RESPONSE REQUIRED</p>
 
-        <div class="fragment">
-            <div class="fragment-title">III // BASE 64</div>
-            <div class="fragment-code">
-                ZG9jdQ==
-            </div>
-        </div>
-
-        <div class="fragment">
-            <div class="fragment-title">IV // MORSE</div>
-            <div class="fragment-code">
-                -....- ----- ----- ..--- 
-            </div>
-        </div>
-
-    </div>
-
-    <div class="description">
-        The order of recovery is not the order of appearance.
-    </div>
-
-    <div class="order">
-        III — I — IV — II
-    </div>
-
-    <div class="line"></div>
-
-    <h1>RECONSTRUCT THE FILE</h1>
-
-    <div class="description">
-        Enter the complete filename.
-    </div>
-
-    <form onsubmit="checkAnswer(event)">
         <input
             type="text"
             id="answer"
-            placeholder="ENTER FILENAME"
+            placeholder="Enter your answer..."
             autocomplete="off"
-            spellcheck="false"
         >
 
-        <button type="submit">VERIFY</button>
-    </form>
+        <button onclick="checkAnswer()">
+            SUBMIT
+        </button>
 
-    <div id="message"></div>
+        <div id="feedback"></div>
 
-    <a id="nextLink" href="document-002.html">
-        ACCESS DOCUMENT 002
-    </a>
+        <button id="nextPage" onclick="goNext()">
+            CONTINUE
+        </button>
 
-    <div class="footer">
-        1009 ARCHIVE DIVISION // END OF RECORD
     </div>
+
+
+    <footer>
+        ARCHIVE ACCESS // RESTRICTED
+    </footer>
 
 </div>
 
+
 <script>
-function checkAnswer(event) {
-    event.preventDefault();
 
-    const answer = document
-        .getElementById("answer")
-        .value.trim();
+function openRiddle() {
 
-    const message = document.getElementById("message");
-    const link = document.getElementById("nextLink");
+    const section = document.getElementById("riddleSection");
 
-    if (answer === "document-002.html") {
-        message.textContent = "IDENTIFIER ACCEPTED";
-        message.style.color = "#aaa";
-        link.style.display = "block";
-    } else {
-        message.textContent = "INVALID IDENTIFIER // ACCESS DENIED";
-        message.style.color = "#777";
-        link.style.display = "none";
-    }
+    section.classList.remove("hidden");
+
+    setTimeout(() => {
+        section.classList.add("visible");
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 50);
+
 }
+
+
+function checkAnswer() {
+
+    const input = document.getElementById("answer");
+
+    const answer = input.value
+        .trim()
+        .toLowerCase();
+
+    const feedback = document.getElementById("feedback");
+
+    const next = document.getElementById("nextPage");
+
+    if (answer === "absence") {
+
+        feedback.textContent = "ANSWER ACCEPTED.";
+
+        next.style.display = "inline-block";
+
+    } else {
+
+        feedback.textContent = "INCORRECT RESPONSE.";
+
+        next.style.display = "none";
+
+    }
+
+}
+
+
+function goNext() {
+
+    window.location.href = "observer.html";
+
+}
+
+document.getElementById("answer").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") {
+            checkAnswer();
+        }
+    }
+);
+
 </script>
 
 </body>
