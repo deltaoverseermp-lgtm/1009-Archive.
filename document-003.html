@@ -1,370 +1,150 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>1009 — Document 003</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: #050505;
-    color: #d6d6d6;
-    font-family: "Courier New", monospace;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow-x: hidden;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.13;
-    background: repeating-linear-gradient(
-        transparent 0px,
-        transparent 3px,
-        #ffffff 4px
-    );
-    z-index: 5;
-}
-
-.container {
-    width: 90%;
-    max-width: 720px;
-    padding: 45px 25px;
-    text-align: center;
-    position: relative;
-}
-
-.header {
-    color: #777;
-    font-size: 12px;
-    letter-spacing: 5px;
-    margin-bottom: 45px;
-}
-
-.logo {
-    font-size: 48px;
-    letter-spacing: 14px;
-    color: #eee;
-    animation: flicker 4s infinite;
-}
-
-.subtitle {
-    color: #666;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-top: 12px;
-}
-
-.divider {
-    width: 65%;
-    height: 1px;
-    background: #333;
-    margin: 35px auto;
-}
-
-h1 {
-    font-size: 19px;
-    font-weight: normal;
-    letter-spacing: 4px;
-}
-
-.description {
-    color: #777;
-    font-size: 12px;
-    line-height: 2;
-    margin: 25px auto 35px;
-    max-width: 470px;
-}
-
-.signal {
-    color: #aaa;
-    font-size: 11px;
-    letter-spacing: 3px;
-    animation: signal 2s infinite;
-}
-
-.signal-symbol {
-    display: inline-block;
-    font-size: 30px;
-    color: #888;
-    margin: 25px;
-    animation: rotate 8s linear infinite;
-}
-
-.open-button {
+.riddle-button {
     display: block;
-    margin: 35px auto 0;
-    padding: 17px 25px;
-    width: 100%;
-    max-width: 360px;
-    background: transparent;
+    margin: 35px auto;
+    padding: 16px 30px;
+    background: #080808;
     border: 1px solid #444;
     color: #aaa;
-    font-family: inherit;
-    letter-spacing: 3px;
+    font-family: "Courier New", monospace;
+    letter-spacing: 4px;
     cursor: pointer;
     transition: 0.3s;
 }
 
-.open-button:hover {
-    color: white;
+.riddle-button:hover {
     border-color: #aaa;
-    background: #111;
-    box-shadow: 0 0 18px #ffffff18;
+    color: white;
 }
 
-.panel {
+.riddle-button.glitched {
+    animation: buttonGlitch 0.6s steps(2, end) 3;
+    color: white;
+    text-shadow: 2px 0 red, -2px 0 cyan;
+}
+
+.riddle-content {
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    transform: translateY(-25px);
+    transform: translateY(-15px);
     transition:
-        max-height 1s ease,
-        opacity 0.7s ease,
+        max-height 1.2s ease,
+        opacity 0.8s ease,
         transform 1s ease;
 }
 
-.panel.open {
-    max-height: 400px;
+.riddle-content.visible {
+    max-height: 600px;
     opacity: 1;
     transform: translateY(0);
 }
 
-.panel-content {
-    padding: 35px 10px 10px;
+.riddle-content.visible .riddle-inner {
+    animation: textGlitch 0.8s ease 1;
 }
 
-.panel-title {
-    font-size: 12px;
-    color: #777;
-    letter-spacing: 4px;
-    margin-bottom: 25px;
+@keyframes buttonGlitch {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-2px); }
+    80% { transform: translateX(2px); }
+    100% { transform: translateX(0); }
 }
 
-input {
-    width: 100%;
-    max-width: 390px;
-    padding: 15px;
-    background: #080808;
-    border: 1px solid #333;
-    outline: none;
-    color: #ddd;
-    text-align: center;
-    font-family: inherit;
-    font-size: 14px;
-    letter-spacing: 2px;
-}
-
-input:focus {
-    border-color: #888;
-    box-shadow: 0 0 12px #ffffff15;
-}
-
-.submit-button {
-    display: block;
-    margin: 15px auto;
-    padding: 12px 30px;
-    background: #111;
-    border: 1px solid #444;
-    color: #aaa;
-    font-family: inherit;
-    cursor: pointer;
-    letter-spacing: 3px;
-}
-
-.submit-button:hover {
-    border-color: white;
-    color: white;
-}
-
-.message {
-    min-height: 25px;
-    margin-top: 20px;
-    font-size: 11px;
-    color: #777;
-}
-
-.glitch-link {
-    display: none;
-    margin: 25px auto;
-    color: #ddd;
-    text-decoration: none;
-    letter-spacing: 4px;
-    font-size: 15px;
-    animation: glitch 0.7s infinite;
-}
-
-.glitch-link:hover {
-    color: white;
-    text-shadow: 3px 0 red, -3px 0 cyan;
-}
-
-.footer {
-    margin-top: 55px;
-    color: #444;
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-@keyframes flicker {
-    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+@keyframes textGlitch {
+    0% {
+        opacity: 0;
+        filter: blur(5px);
+        text-shadow: 4px 0 red, -4px 0 cyan;
+    }
+    40% {
+        opacity: 0.5;
+        filter: blur(2px);
+        transform: translateX(3px);
+    }
+    70% {
         opacity: 1;
+        filter: blur(0);
+        transform: translateX(-2px);
     }
-    20%, 24%, 55% {
-        opacity: 0.35;
-    }
-}
-
-@keyframes signal {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-}
-
-@keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-@keyframes glitch {
-    0% { transform: translateX(0); text-shadow: 2px 0 #777; }
-    25% { transform: translateX(2px); text-shadow: -2px 0 #aaa; }
-    50% { transform: translateX(-2px); text-shadow: 2px 0 #555; }
-    75% { transform: translateX(1px); text-shadow: -1px 0 #aaa; }
-    100% { transform: translateX(0); text-shadow: 2px 0 #777; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
+    100% {
+        opacity: 1;
+        transform: translateX(0);
     }
 }
 </style>
-</head>
 
-<body>
+<div class="divider"></div>
 
-<div class="container">
+<button
+    class="riddle-button"
+    id="riddleButton"
+    onclick="openRiddle()">
+    [ OPEN RIDDLE ]
+</button>
 
-    <div class="header">
-        ARCHIVE SYSTEM // DOCUMENT 003
-    </div>
+<div class="riddle-content" id="riddleContent">
+    <div class="riddle-inner">
 
-    <div class="logo">1009</div>
+        <h1>THREE REMAINING RECORDS</h1>
 
-    <div class="subtitle">
-        RESTRICTED ARCHIVE
-    </div>
+        <div class="description">
+            Three records remain outside the main archive.
+            Their locations have been concealed.
+            <br><br>
+            The words below are not answers.
+            They are the keys to finding them.
+        </div>
 
-    <div class="divider"></div>
+        <div class="clues">
 
-    <div class="signal">
-        SIGNAL DETECTED — CONNECTION UNSTABLE
-    </div>
-
-    <div class="signal-symbol">◈</div>
-
-    <h1>THE SEALED RECORD</h1>
-
-    <div class="description">
-        Some records were never intended to be accessed.<br>
-        Others were simply never meant to be found.
-        <br><br>
-        The archive has detected an attempt to access a restricted document.
-    </div>
-
-    <button class="open-button" onclick="openPanel()">
-        [ OPEN SEALED SECTION ]
-    </button>
-
-    <div class="panel" id="panel">
-        <div class="panel-content">
-
-            <div class="panel-title">
-                AUTHORIZATION REQUIRED
-            </div>
-
-            <p style="color:#666; font-size:11px; margin-bottom:25px;">
-                ENTER THE COMPLETE DOCUMENT IDENTIFIER
+            <p>
+                <span style="color:#aaa;">I — THE SHELF</span><br>
+                A place where forgotten things are kept.<br>
+                Not every book is meant to be opened.
             </p>
 
-            <form onsubmit="checkDocument(event)">
-                <input
-                    type="text"
-                    id="answer"
-                    placeholder="ENTER DOCUMENT NAME"
-                    autocomplete="off"
-                    spellcheck="false"
-                >
+            <p>
+                <span style="color:#aaa;">II — THE LETTER</span><br>
+                A message survives its author.<br>
+                Its words remain, even when its sender is gone.
+            </p>
 
-                <button class="submit-button" type="submit">
-                    VERIFY
-                </button>
-            </form>
-
-            <div class="message" id="message"></div>
-
-            <a class="glitch-link" id="secretLink"
-               href="document-004.html">
-                ▒ ACCESS DOCUMENT 004 ▒
-            </a>
+            <p>
+                <span style="color:#aaa;">III — THE MEMORY</span><br>
+                What remains when the record disappears?<br>
+                What can be carried, but never touched?
+            </p>
 
         </div>
-    </div>
 
-    <div class="footer">
-        1009 ARCHIVE DIVISION // RECORD 003
-    </div>
+        <div class="description">
+            Three words. Three destinations.
+            <br>
+            Search where the archive has hidden them.
+        </div>
 
+    </div>
 </div>
 
 <script>
-function openPanel() {
-    const panel = document.getElementById("panel");
+function openRiddle() {
+    const button = document.getElementById("riddleButton");
+    const content = document.getElementById("riddleContent");
 
-    panel.classList.toggle("open");
+    if (content.classList.contains("visible")) return;
 
-    if (panel.classList.contains("open")) {
-        setTimeout(() => {
-            document.getElementById("answer").focus();
-        }, 500);
-    }
-}
+    button.classList.add("glitched");
+    button.textContent = "▒ ACCESSING ▒";
 
-function checkDocument(event) {
-    event.preventDefault();
-
-    const answer = document
-        .getElementById("answer")
-        .value.trim();
-
-    const message = document.getElementById("message");
-    const link = document.getElementById("secretLink");
-
-    if (answer === "document-004.html") {
-        message.textContent = "IDENTIFIER ACCEPTED // RECORD RECOVERED";
-        message.style.color = "#aaa";
-
-        link.style.display = "block";
-    } else {
-        message.textContent = "ERROR // DOCUMENT NOT RECOGNIZED";
-        message.style.color = "#777";
-
-        link.style.display = "none";
-    }
+    setTimeout(() => {
+        content.classList.add("visible");
+        button.textContent = "[ RECORD UNSEALED ]";
+        button.disabled = true;
+        button.style.cursor = "default";
+    }, 650);
 }
 </script>
-
-</body>
-</html>
