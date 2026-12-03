@@ -4,222 +4,577 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>1009 // DOCUMENT 002</title>
+<title>OBSERVER — Archive</title>
 
 <style>
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #050505;
+  color: #dedede;
+  font-family: "Courier New", monospace;
 }
 
 body {
-    margin: 0;
-    padding: 40px 20px;
-    background: #050505;
-    color: #d6d6d6;
-    font-family: "Courier New", monospace;
+  min-height: 100vh;
+  padding: 35px 18px;
+  overflow-x: hidden;
 }
 
-main {
-    max-width: 760px;
-    margin: auto;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(255,255,255,0.025) 4px
+  );
 }
 
-header {
-    text-align: center;
-    margin-bottom: 45px;
+.container {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  border-bottom: 1px solid #383838;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+.small {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 3px;
 }
 
 h1 {
-    font-size: 38px;
-    letter-spacing: 12px;
-    font-weight: normal;
+  font-size: clamp(30px, 7vw, 48px);
+  font-weight: normal;
+  letter-spacing: 9px;
+  margin: 15px 0 8px;
 }
 
 .subtitle {
-    color: #666;
-    font-size: 12px;
-    letter-spacing: 3px;
+  color: #888;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
-hr {
-    border: 0;
-    border-top: 1px solid #292929;
-    margin: 30px 0;
+.notice {
+  border: 1px solid #555;
+  background: #0a0a0a;
+  padding: 20px;
+  margin-bottom: 30px;
+  animation: appear 1.5s ease;
+}
+
+.notice h2 {
+  color: #aaa;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin: 0 0 15px;
+}
+
+.notice p {
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 7px 0;
+}
+
+.notice .allowed {
+  color: #888;
+}
+
+.notice .warning {
+  color: #aaa;
+}
+
+.progress-title {
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.progress span {
+  border: 1px solid #333;
+  padding: 10px 5px;
+  text-align: center;
+  font-size: 11px;
+  color: #555;
+  transition: 0.3s;
+}
+
+.progress span.done {
+  border-color: #aaa;
+  color: #eee;
+  background: #171717;
+}
+
+.panel {
+  border: 1px solid #333;
+  padding: 25px;
+  background: #080808;
+  margin-bottom: 20px;
+}
+
+.stage-label {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
 h2 {
-    font-size: 14px;
-    font-weight: normal;
-    letter-spacing: 3px;
-    color: #aaa;
+  font-weight: normal;
+  letter-spacing: 3px;
+  font-size: 22px;
+  margin: 15px 0;
 }
 
-.note {
-    color: #777;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.records {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 10px;
-    margin-top: 25px;
-}
-
-.record {
-    border: 1px solid #252525;
-    padding: 14px;
-    background: #090909;
-    font-size: 13px;
-}
-
-.id {
-    color: #666;
-}
-
-.mark {
-    float: right;
-    color: #ddd;
-    font-size: 16px;
+.question {
+  font-size: 14px;
+  line-height: 2;
+  color: #c9c9c9;
+  white-space: pre-line;
+  margin: 20px 0;
 }
 
 input {
-    width: 100%;
-    margin-top: 15px;
-    padding: 13px;
-    background: #080808;
-    border: 1px solid #444;
-    color: white;
-    font-family: inherit;
-    font-size: 14px;
+  display: block;
+  width: 100%;
+  background: #030303;
+  border: 1px solid #555;
+  color: #eee;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  margin-top: 20px;
+}
+
+input:focus {
+  border-color: #bbb;
 }
 
 button {
-    width: 100%;
-    margin-top: 10px;
-    padding: 13px;
-    background: #111;
-    border: 1px solid #555;
-    color: #ddd;
-    font-family: inherit;
-    letter-spacing: 2px;
-    cursor: pointer;
+  background: #111;
+  border: 1px solid #777;
+  color: #ddd;
+  padding: 13px 20px;
+  font-family: inherit;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.2s;
 }
 
 button:hover {
-    background: #202020;
+  background: #252525;
+  border-color: #ddd;
 }
 
-#result {
-    margin-top: 25px;
-    color: #aaa;
-    font-size: 13px;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
-a {
-    color: white;
+.feedback {
+  min-height: 24px;
+  font-size: 12px;
+  margin-top: 15px;
+  color: #999;
 }
 
-footer {
-    margin-top: 60px;
-    text-align: center;
-    color: #444;
-    font-size: 11px;
-    letter-spacing: 2px;
+.fragment {
+  display: none;
+  border: 1px solid #777;
+  padding: 20px;
+  margin-top: 22px;
+  background: #111;
+  animation: reveal 1s ease;
+}
+
+.fragment.visible {
+  display: block;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.fragment-label {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.fragment-word {
+  color: #eee;
+  font-size: 25px;
+  letter-spacing: 5px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.footer {
+  text-align: center;
+  color: #555;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 40px;
+}
+
+#finalPanel {
+  text-align: center;
+}
+
+#finalPanel p {
+  color: #aaa;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  body { padding: 22px 12px; }
+  .panel { padding: 18px; }
+  h1 { letter-spacing: 5px; }
+  .progress span { font-size: 9px; }
 }
 </style>
 </head>
 
 <body>
-<main>
+<main class="container">
 
-<header>
-    <h1>1009</h1>
-    <div class="subtitle">ARCHIVE SYSTEM // DOCUMENT 002</div>
-</header>
+  <header class="header">
+    <div class="small">ARCHIVE SYSTEM // RECORD 002</div>
+    <h1>OBSERVER</h1>
+    <div class="subtitle">FOUR DISCIPLINES. FOUR FRAGMENTS.</div>
+  </header>
 
-<hr>
+  <section class="notice">
+    <h2>NOTICE — TEST REGULATIONS</h2>
+    <p class="warning">
+      If you use ChatGPT or any other AI tool, you will be
+      automatically disqualified from this test.
+    </p>
+    <p class="allowed">
+      You are allowed to use Wikipedia.
+    </p>
+    <p class="small">PLEASE READ BEFORE CONTINUING.</p>
+  </section>
 
-<h2>RECOVERED RECORDS</h2>
+  <div class="progress-title">RECOVERED FRAGMENTS</div>
 
-<p class="note">
-The order in which these records were recovered is irrelevant.
-Their original identifiers were preserved.
-The descriptions are not required.
-Every record contains one mark that matters.
-Restore the original sequence.
-</p>
+  <div class="progress" id="progress">
+    <span id="p0">01 — LOCKED</span>
+    <span id="p1">02 — LOCKED</span>
+    <span id="p2">03 — LOCKED</span>
+    <span id="p3">04 — LOCKED</span>
+  </div>
 
-<div class="records">
+  <section class="panel" id="puzzlePanel">
+    <div class="stage-label" id="stageLabel">STAGE 01 / 04</div>
+    <h2 id="puzzleTitle">TYPOGRAPHY</h2>
 
-<div class="record"><span class="id">RECORD 08</span><span class="mark">t</span></div>
-<div class="record"><span class="id">RECORD 02</span><span class="mark">o</span></div>
-<div class="record"><span class="id">RECORD 14</span><span class="mark">h</span></div>
-<div class="record"><span class="id">RECORD 05</span><span class="mark">m</span></div>
-<div class="record"><span class="id">RECORD 11</span><span class="mark">0</span></div>
-<div class="record"><span class="id">RECORD 01</span><span class="mark">d</span></div>
-<div class="record"><span class="id">RECORD 16</span><span class="mark">m</span></div>
-<div class="record"><span class="id">RECORD 04</span><span class="mark">u</span></div>
-<div class="record"><span class="id">RECORD 12</span><span class="mark">3</span></div>
-<div class="record"><span class="id">RECORD 07</span><span class="mark">n</span></div>
-<div class="record"><span class="id">RECORD 17</span><span class="mark">l</span></div>
-<div class="record"><span class="id">RECORD 03</span><span class="mark">c</span></div>
-<div class="record"><span class="id">RECORD 13</span><span class="mark">.</span></div>
-<div class="record"><span class="id">RECORD 09</span><span class="mark">-</span></div>
-<div class="record"><span class="id">RECORD 06</span><span class="mark">e</span></div>
-<div class="record"><span class="id">RECORD 15</span><span class="mark">t</span></div>
-<div class="record"><span class="id">RECORD 10</span><span class="mark">0</span></div>
+    <div class="question" id="question"></div>
 
-</div>
+    <input
+      type="text"
+      id="answer"
+      placeholder="ENTER YOUR ANSWER..."
+      autocomplete="off"
+      spellcheck="false"
+    >
 
-<hr>
+    <button id="submitButton" onclick="checkAnswer()">
+      SUBMIT ANSWER
+    </button>
 
-<h2>SUBMIT RECOVERED ADDRESS</h2>
+    <div class="feedback" id="feedback"></div>
 
-<p class="note">
-The archive accepts one complete address.
-No additional explanation is required.
-</p>
+    <div class="fragment" id="fragment">
+      <div class="fragment-label">FRAGMENT RECOVERED</div>
+      <div class="fragment-word" id="fragmentWord"></div>
+      <button id="nextButton" onclick="nextPuzzle()">CONTINUE</button>
+    </div>
+  </section>
 
-<input
-    id="answer"
-    type="text"
-    placeholder="Enter recovered address..."
-    autocomplete="off"
->
+  <section class="panel hidden" id="finalPanel">
+    <div class="stage-label">ALL FRAGMENTS RECOVERED</div>
+    <h2>ASSEMBLY REQUIRED</h2>
+    <p>
+      Four fragments have been recovered.<br>
+      Their order is not accidental.<br><br>
+      Preserve them. You will need them in the next record.
+    </p>
+    <button onclick="location.href='document-003.html'">
+      PROCEED TO DOCUMENT 003
+    </button>
+  </section>
 
-<button onclick="checkAnswer()">SUBMIT</button>
-
-<div id="result"></div>
-
-<footer>
-1009 // INTERNAL ARCHIVE
-</footer>
+  <div class="footer">
+    OBSERVATION IS NOT UNDERSTANDING.
+  </div>
 
 </main>
 
 <script>
-function checkAnswer() {
-    const answer = document
-        .getElementById("answer")
-        .value
-        .trim()
-        .toLowerCase();
+const puzzles = [
+  {
+    title: "TYPOGRAPHY",
+    question:
+`A typeface was developed by an English printer in the 18th century.
 
-    const result = document.getElementById("result");
+Its design is classified as transitional serif.
+It is known for a strong contrast between thick and thin strokes,
+relatively vertical stress, and sharply defined serifs.
 
-    if (answer === "document-003.html") {
-        result.innerHTML =
-            "ADDRESS RECOGNIZED.<br>" +
-            "NEXT RECORD LOCATED.<br><br>" +
-            '<a href="document-003.html">OPEN DOCUMENT 003</a>';
-    } else {
-        result.textContent = "ADDRESS NOT RECOGNIZED.";
-    }
+Its creator's surname became the name of the typeface.
+
+Identify the typeface.`,
+    answers: ["baskerville"],
+    fragment: "SHELF"
+  },
+
+  {
+    title: "HISTORY",
+    question:
+`Four events are arranged in chronological order.
+
+I. The development of Gutenberg's movable-type printing press in Europe.
+II. The fall of Constantinople.
+III. The first voyage of Christopher Columbus to the Americas.
+IV. The beginning of the Protestant Reformation, traditionally dated to 1517.
+
+The event you seek occurred after II,
+but before IV.
+
+Do not provide the name of the event.
+Provide the year in which it began.`,
+    answers: ["1492"],
+    fragment: "LETTER"
+  },
+
+  {
+    title: "GEOGRAPHY",
+    question:
+`Find the country described by all four statements.
+
+I. It is completely surrounded by the territory of a single country.
+II. It is located in Southern Africa.
+III. Its entire territory lies at an elevation above 1,000 metres.
+IV. Its lowest point is higher than the highest point of several other countries.
+
+Identify the country. Use its common English name.`,
+    answers: ["lesotho"],
+    fragment: "MEMORY"
+  },
+
+  {
+    title: "BIOLOGY",
+    question:
+`An organelle contains its own genetic material.
+
+It possesses a double membrane,
+has ribosomes that differ from those found in the cytoplasm,
+and is commonly explained through the endosymbiotic theory.
+
+Its main role is strongly associated with cellular energy production.
+
+Identify the organelle.
+Use the singular form.`,
+    answers: ["mitochondrion", "mitochondria"],
+    fragment: "IN THAT ORDER"
+  }
+];
+
+let current = 0;
+let solved = [false, false, false, false];
+
+const question = document.getElementById("question");
+const title = document.getElementById("puzzleTitle");
+const stage = document.getElementById("stageLabel");
+const answer = document.getElementById("answer");
+const feedback = document.getElementById("feedback");
+const fragment = document.getElementById("fragment");
+const fragmentWord = document.getElementById("fragmentWord");
+const submitButton = document.getElementById("submitButton");
+const nextButton = document.getElementById("nextButton");
+
+function saveProgress() {
+  try {
+    localStorage.setItem(
+      "observer_progress",
+      JSON.stringify({ current, solved })
+    );
+  } catch (e) {}
 }
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("observer_progress")
+    );
+
+    if (
+      saved &&
+      Array.isArray(saved.solved) &&
+      saved.solved.length === 4
+    ) {
+      solved = saved.solved.map(Boolean);
+      current = Math.max(
+        0,
+        Math.min(3, Number(saved.current) || 0)
+      );
+    }
+  } catch (e) {}
+
+  while (current < 4 && solved[current]) {
+    current++;
+  }
+}
+
+function updateProgress() {
+  for (let i = 0; i < 4; i++) {
+    const element = document.getElementById("p" + i);
+
+    if (solved[i]) {
+      element.textContent = String(i + 1).padStart(2, "0") + " — FOUND";
+      element.classList.add("done");
+    } else {
+      element.textContent = String(i + 1).padStart(2, "0") + " — LOCKED";
+      element.classList.remove("done");
+    }
+  }
+}
+
+function showPuzzle() {
+  if (current >= 4) {
+    document.getElementById("puzzlePanel").classList.add("hidden");
+    document.getElementById("finalPanel").classList.remove("hidden");
+    updateProgress();
+    saveProgress();
+    return;
+  }
+
+  const puzzle = puzzles[current];
+
+  stage.textContent =
+    "STAGE " + String(current + 1).padStart(2, "0") + " / 04";
+
+  title.textContent = puzzle.title;
+  question.textContent = puzzle.question;
+
+  answer.value = "";
+  answer.disabled = false;
+  submitButton.disabled = false;
+  feedback.textContent = "";
+
+  fragment.classList.remove("visible");
+  nextButton.textContent =
+    current === 3 ? "FINISH TEST" : "CONTINUE";
+
+  updateProgress();
+  saveProgress();
+}
+
+function normalize(value) {
+  return value
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ");
+}
+
+function checkAnswer() {
+  const userAnswer = normalize(answer.value);
+  const puzzle = puzzles[current];
+
+  if (!userAnswer) {
+    feedback.textContent = "NO RESPONSE DETECTED.";
+    return;
+  }
+
+  const correct = puzzle.answers.some(
+    item => normalize(item) === userAnswer
+  );
+
+  if (correct) {
+    solved[current] = true;
+
+    feedback.textContent = "ANSWER ACCEPTED.";
+    answer.disabled = true;
+    submitButton.disabled = true;
+
+    fragmentWord.textContent = puzzle.fragment;
+    fragment.classList.add("visible");
+
+    updateProgress();
+    saveProgress();
+  } else {
+    feedback.textContent = "INCORRECT. RECONSIDER THE EVIDENCE.";
+  }
+}
+
+function nextPuzzle() {
+  if (!solved[current]) return;
+
+  current++;
+
+  while (current < 4 && solved[current]) {
+    current++;
+  }
+
+  showPuzzle();
+}
+
+answer.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    checkAnswer();
+  }
+});
+
+loadProgress();
+showPuzzle();
 </script>
 
 </body>
